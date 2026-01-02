@@ -13,7 +13,7 @@ Take this simple inheritance code in change it in these ways (you can be **creat
 3. Create a new class called `Child` that inherits from `Person`
 4. Create a new class called `Baby` that inherits from `Person`
 5. Create a new method in the `Person` class called `greet` that prints "Hello, my name is {name}"
-6. Using ovveriding, create a new method in the `Adult` class called `greet` that prints "Hello, my name is {name} and I am an adult"
+6. Using overriding, create a new method in the `Adult` class called `greet` that prints "Hello, my name is {name} and I am an adult"
 7. Modify greet in the `Child` class to print "Hello, my name is {name} and I am a child"
 8. Do the same thing for the Baby class, but print "Hello, my name is {name} and I am a baby"
 9. Add 2 additional methods to the `Person` class of your choosing and override them in the `Adult`, `Child`, and `Baby` classes

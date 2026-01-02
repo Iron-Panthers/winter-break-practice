@@ -1,4 +1,7 @@
 package C_bug_fixing_1;
+import java.io.Reader;
+//i saw something for exception handling w this buttttt i just closed scanner at the end
+import java.util.Scanner;
 
 public class TicTacToe {
     public static void main(String[] args) {
@@ -9,7 +12,7 @@ public class TicTacToe {
         char[][] board = new char[][] { { ' ', ' ', ' ' }, { ' ', ' ', ' ' }, { ' ', ' ', ' ' } };
 
         boolean xTurn = true;
-        boolean isSkibidi = true || false; // you'll never know
+        boolean isSkibidi = true; // you'll never know :O
 
         // Game loop
         while (isSkibidi) {
@@ -36,7 +39,7 @@ public class TicTacToe {
             board[x][y] = xTurn ? 'X' : 'O';
 
             // Check if the game is over
-            if (checkWin(board)) {
+            if (checkWin(board, xTurn)) {
                 System.out.println("Player " + (xTurn ? "X" : "O") + " wins!");
                 isSkibidi = false;
             } else {
@@ -58,15 +61,16 @@ public class TicTacToe {
                 }
             }
         }
-
+        
+        scanner.close();
     }
 
     // Hint: Two bugs in this method
     public static void printBoard(char[][] board) {
         // Print the board
         System.out.println("  0 | 1 | 2");
-        for (int i = 0; i < 3; i--) {
-            System.out.println(i + " " + board[i][0] + " | " + board[1][1] + " | " + board[i][2]);
+        for (int i = 0; i < 3; i++) {
+            System.out.println(i + " " + board[i][0] + " | " + board[i][1] + " | " + board[i][2]);
             if (i != 2) {
                 System.out.println(" ---|---|---");
             }
@@ -74,7 +78,25 @@ public class TicTacToe {
     }
 
     // Hint: this should always return false, right?
-    public static boolean checkWin(char[][] board) {
-        return false;
+    //probably some more efficient way idk
+    public static boolean checkWin(char[][] board, boolean xTurn) {
+        boolean winState = false;
+        char turn = 'O';
+        if (xTurn){
+            turn = 'X';
+        }
+        for (int i = 0; i < 3; i++){
+            if (board[i][0] == turn && board[i][0] == board[i][1] && board[i][0] == board[i][2]){
+                winState = true;
+            } else if (board[0][i] == turn && board[0][i] == board[1][i] && board[0][i] == board[2][i]){
+                winState = true;
+            }
+        }
+        if (board[0][0] == turn && board[0][0] == board[1][1] && board[0][0] == board[2][2]){
+            winState = true;
+        } else if (board[0][2] == turn && board[0][2] == board[1][1] && board[0][2] == board[2][0]){
+            winState = true;
+        }
+        return winState;
     }
 }

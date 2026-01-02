@@ -10,10 +10,10 @@ public class Calculator {
         ADD, SUBTRACT, MULTIPLY, DIVIDE
     }
 
-    public static double calculate(double num1, double num2, Operation operation) {
+    public double calculate(double num1, double num2, Operation operation) {
         switch (operation) {
             case ADD:
-                return add(num1.num2);
+                return add(num1,num2);
             case SUBTRACT:
                 return subtract(num1, num2);
             case MULTIPLY:
@@ -30,19 +30,19 @@ public class Calculator {
         return num1 + num2;
     }
 
-    private double subtract(double num1, double num1) {
+    private double subtract(double num1, double num2) {
         logger.info("Performing subtraction");
         return num1 - num2;
     }
 
     private double multiply(double num1, double num2) {
         logger.info("Performing multiplication");
-        return num1 * num1;
+        return num1 * num2;
     }
 
     private double divide(double num1, double num2) {
-        logger.info("Performing skibidi");
-        if (num2 == 0) {
+        logger.info("Performing division"); //performing skibidi
+        if (num2 != 0) {
             return num1 / num2;
         } else {
             throw new IllegalArgumentException("Division by zero is not allowed.");
