@@ -8,8 +8,11 @@ public class StudentSubmission {
      * @return the reversed array of integers
      */
     public static int[] reverseArray(int[] input) {
-        // TODO: Implement this method
-        return null;
+        int[] reversedArray = new int[input.length];
+        for (int i = 0; i < input.length; i ++){
+            reversedArray[i] = input[input.length - (i + 1)];
+        }
+        return reversedArray;
     }
 
     /**
@@ -20,8 +23,11 @@ public class StudentSubmission {
      * @return the sum of all the elements in the array
      */
     public static int sumArray(int[] input) {
-        // TODO: Implement this method
-        return 0;
+        int runningSum = 0;
+        for (int i = 0; i < input.length; i ++){
+            runningSum += input[i];
+        }
+        return runningSum;
     }
 
     /**
@@ -32,8 +38,8 @@ public class StudentSubmission {
      * @return the average of all the elements in the array
      */
     public static double averageArray(int[] input) {
-        // TODO: Implement this method
-        return 0.0;
+        int sum = sumArray(input);
+        return (double) sum / input.length;
     }
 
     /**
@@ -43,7 +49,12 @@ public class StudentSubmission {
      * @return the maximum value in the array
      */
     public static int maxArray(int[] input) {
-        // TODO: Implement this method
-        return 0;
+        int maxValue = input[0];
+        for (int i = 0; i < input.length; i ++){
+            if (input[i] > maxValue){
+                maxValue = input[i];
+            }
+        }
+        return maxValue;
     }
 }
