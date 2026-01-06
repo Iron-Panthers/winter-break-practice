@@ -9,7 +9,14 @@ public class StudentSubmission {
      */
     public static int[] reverseArray(int[] input) {
         // TODO: Implement this method
-        return null;
+
+        int [] yarrAesrever = new int[input.length];
+
+        for (int i = 0; i < input.length; i++){ 
+            yarrAesrever[i] = input[input.length-i-1];
+        }    
+
+        return yarrAesrever;
     }
 
     /**
@@ -21,7 +28,13 @@ public class StudentSubmission {
      */
     public static int sumArray(int[] input) {
         // TODO: Implement this method
-        return 0;
+
+        int sumOfInput = 0;
+
+        for (int i = 0; i < input.length; i++){  //getting sum
+            sumOfInput = sumOfInput + input[i];
+        }    
+        return sumOfInput;
     }
 
     /**
@@ -31,9 +44,16 @@ public class StudentSubmission {
      * @param input - an array of integers to average
      * @return the average of all the elements in the array
      */
+
     public static double averageArray(int[] input) {
         // TODO: Implement this method
-        return 0.0;
+
+        int sumOfInput = 0;
+
+        for (int i = 0; i < input.length; i++){  //getting sum
+            sumOfInput = sumOfInput + input[i];
+        }
+        return (double) sumOfInput/input.length;
     }
 
     /**
@@ -44,6 +64,15 @@ public class StudentSubmission {
      */
     public static int maxArray(int[] input) {
         // TODO: Implement this method
-        return 0;
+
+        int maxValue = input[0];
+
+        for (int i = 0; i < input.length; i++){
+            if (input[i] > maxValue) {
+                maxValue = input[i];
+            }
+        }
+
+        return maxValue;
     }
 }
