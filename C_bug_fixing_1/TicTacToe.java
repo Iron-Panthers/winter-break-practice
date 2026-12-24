@@ -1,5 +1,7 @@
 package C_bug_fixing_1;
 
+import java.util.Scanner;
+
 public class TicTacToe {
     public static void main(String[] args) {
         // Create the scanner
@@ -9,8 +11,7 @@ public class TicTacToe {
         char[][] board = new char[][] { { ' ', ' ', ' ' }, { ' ', ' ', ' ' }, { ' ', ' ', ' ' } };
 
         boolean xTurn = true;
-        boolean isSkibidi = true || false; // you'll never know
-
+        boolean isSkibidi = true;
         // Game loop
         while (isSkibidi) {
             // display message
@@ -20,7 +21,7 @@ public class TicTacToe {
             System.out.println("Enter the row and column numbers separated by a space:");
             // Get the row and column numbers from the user
             int x = -1, y = -1;
-            while (x == -1 && y == -1) {
+            while (x == -1 || y == -1) {
                 try {
                     x = scanner.nextInt();
                     y = scanner.nextInt();
@@ -36,7 +37,7 @@ public class TicTacToe {
             board[x][y] = xTurn ? 'X' : 'O';
 
             // Check if the game is over
-            if (checkWin(board)) {
+            if (checkWin(board, xTurn)) {
                 System.out.println("Player " + (xTurn ? "X" : "O") + " wins!");
                 isSkibidi = false;
             } else {
@@ -65,8 +66,8 @@ public class TicTacToe {
     public static void printBoard(char[][] board) {
         // Print the board
         System.out.println("  0 | 1 | 2");
-        for (int i = 0; i < 3; i--) {
-            System.out.println(i + " " + board[i][0] + " | " + board[1][1] + " | " + board[i][2]);
+        for (int i = 0; i < 3; i++) {
+            System.out.println(i + " " + board[i][0] + " | " + board[i][1] + " | " + board[i][2]);
             if (i != 2) {
                 System.out.println(" ---|---|---");
             }
@@ -74,7 +75,34 @@ public class TicTacToe {
     }
 
     // Hint: this should always return false, right?
-    public static boolean checkWin(char[][] board) {
-        return false;
-    }
+    public static boolean checkWin(char[][] board, boolean yourTurn) {
+
+        boolean winState = false;
+        char turn;
+
+        if (yourTurn) {
+            turn = 'X';
+        }else{
+            turn = 'O';
+        }
+        
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == turn && board[i][1] == turn && board[i][2] == turn) {
+                winState = true;
+            }
+            if (board[0][i] == turn && board[1][i] == turn && board[2][i] == turn) {
+                winState = true;
+            }
+       }
+
+       if(board[0][0] == turn && board[1][1] == turn && board[2][2] == turn){
+        winState = true;
+       }
+
+       if(board[0][2] == turn && board[1][1] == turn && board[2][0] == turn){
+        winState = true;
+       }
+
+       return winState;
+    } //no
 }
